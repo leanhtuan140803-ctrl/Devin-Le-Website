@@ -8,6 +8,9 @@ import CVSection from '@/components/CVSection';
 import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
 import BackToTop from '@/components/BackToTop';
+import ScrollProgress from '@/components/ScrollProgress';
+import IntroCurtain from '@/components/IntroCurtain';
+import BuildingStage from '@/components/BuildingStage';
 
 export default function Home() {
   return (
@@ -19,15 +22,21 @@ export default function Home() {
       >
         Skip to main content
       </a>
+      <IntroCurtain />
+      <ScrollProgress />
       <Navigation />
       <main id="main-content">
         <Hero />
-        <Education />
-        <Experience />
-        <Projects />
-        <Leadership />
-        <CVSection />
-        <Contact />
+        {/* The building: each section below is a level of the tower beside it */}
+        <div className="building-zone relative">
+          <BuildingStage />
+          <Education />
+          <Experience />
+          <Projects />
+          <Leadership />
+          <CVSection />
+          <Contact />
+        </div>
       </main>
       <Footer />
       <BackToTop />

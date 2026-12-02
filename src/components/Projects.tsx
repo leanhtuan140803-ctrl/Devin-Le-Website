@@ -2,6 +2,10 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { projects } from '@/data/projects';
+import ProjectChart, { type ChartKind } from '@/components/ProjectChart';
+
+// One mini chart per project card, in the same order as src/data/projects.ts
+const chartKinds: ChartKind[] = ['bars', 'stack', 'waterfall', 'regression', 'lines'];
 
 export default function Projects() {
   const ref = useRef<HTMLElement>(null);
@@ -10,6 +14,14 @@ export default function Projects() {
   const [inView, setInView] = useState(false);
   const [expandedIndex, setExpandedIndex] = useState<number | null>(null);
   const [activeIndex, setActiveIndex] = useState(0);
+  // Hovering a card replays its mini chart
+  const [chartRuns, setChartRuns] = useState<number[]>([]);
+  const replayChart = (index: number) =>
+    setChartRuns((runs) => {
+      const next = [...runs];
+      next[index] = (next[index] || 0) + 1;
+      return next;
+    });
 
   useEffect(() => {
     const el = ref.current;
@@ -102,7 +114,13 @@ export default function Projects() {
                   key={project.title}
                   ref={(el) => { cardRefs.current[index] = el; }}
                   className="card snap-start flex-shrink-0 w-[85vw] sm:w-[420px]"
+                  onMouseEnter={() => replayChart(index)}
                 >
+                  <ProjectChart
+                    kind={chartKinds[index % chartKinds.length]}
+                    play={inView}
+                    runKey={chartRuns[index] || 0}
+                  />
                   {/* Card header */}
                   <div className="p-6 lg:p-8 pb-5">
                     <div className="flex items-start justify-between gap-4 mb-4">

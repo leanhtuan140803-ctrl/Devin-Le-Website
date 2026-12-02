@@ -53,7 +53,7 @@ export default function Experience() {
         <div className="relative" role="list" aria-label="Work experience timeline">
           {/* Vertical line */}
           <div
-            className="absolute left-5 top-8 bottom-8 w-px bg-gradient-to-b from-burnt-orange via-light-gray to-light-gray lg:left-8 hidden sm:block"
+            className={`absolute left-5 top-8 bottom-8 w-px bg-gradient-to-b from-burnt-orange via-light-gray to-light-gray lg:left-8 hidden sm:block timeline-draw ${inView ? 'in-view' : ''}`}
             aria-hidden="true"
           />
 
@@ -67,9 +67,11 @@ export default function Experience() {
               >
                 {/* Timeline dot */}
                 <div
-                  className="absolute left-0 top-6 w-10 h-10 rounded-full bg-burnt-orange border-4 border-white shadow-md items-center justify-center flex-shrink-0 sm:flex hidden lg:left-3"
+                  className="absolute left-0 top-6 w-10 h-10 rounded-full bg-burnt-orange border-4 border-white shadow-md items-center justify-center flex-shrink-0 sm:flex hidden lg:left-3 timeline-dot"
+                  style={{ transitionDelay: `${(index + 1) * 150 + 250}ms` }}
                   aria-hidden="true"
                 >
+                  {job.current && <span className="timeline-ping" />}
                   <div className="w-2 h-2 rounded-full bg-white" />
                 </div>
 

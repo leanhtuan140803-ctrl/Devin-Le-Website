@@ -21,7 +21,8 @@ body {
   font-family: var(--font-inter), system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
+  /* clip, not hidden: keeps body from becoming a scroll box so the sticky building works */
+  overflow-x: clip;
 }
 
 /* Fade-up animation for section entries */
@@ -179,3 +180,418 @@ body {
     display: none !important;
   }
 }
+
+/* ==========================================================================
+   MOTION LAYER
+   Only transform and opacity are animated. Everything here switches off
+   under prefers-reduced-motion (see the bottom of this file).
+   ========================================================================== */
+
+/* Smoother, slightly longer scroll reveal */
+.animate-on-scroll {
+  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Section accent line draws itself when its header reveals */
+.animate-on-scroll .section-overline {
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.25s;
+}
+.animate-on-scroll.in-view .section-overline {
+  transform: scaleX(1);
+}
+
+/* Scroll progress bar */
+.scroll-progress-bar {
+  transform: scaleX(0);
+  transform-origin: left center;
+  will-change: transform;
+}
+
+/* ---- Hero load sequence ---- */
+@keyframes heroUp {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes heroWordUp {
+  from { transform: translateY(110%); }
+  to { transform: translateY(0); }
+}
+@keyframes heroLine {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+/* Headshot reveal: an orange panel wipes across, and the photo settles in behind it */
+@keyframes heroPhotoWipe {
+  0% { transform: scaleX(0); transform-origin: left center; }
+  45% { transform: scaleX(1); transform-origin: left center; }
+  55% { transform: scaleX(1); transform-origin: right center; }
+  100% { transform: scaleX(0); transform-origin: right center; }
+}
+@keyframes heroPhotoImg {
+  0%, 44% { opacity: 0; transform: scale(1.14); }
+  45% { opacity: 1; transform: scale(1.14); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@keyframes heroFrame {
+  from { opacity: 0; transform: translate(12px, 12px); }
+  to { opacity: 1; transform: translate(0, 0); }
+}
+@keyframes heroFloat {
+  0%, 100% { transform: translate(-50%, 50%); }
+  50% { transform: translate(-44%, 42%); }
+}
+
+.hero-in {
+  animation: heroUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+.hero-line {
+  transform-origin: left center;
+  animation: heroLine 0.7s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+/* Name: each word slides up from behind a mask */
+.hero-word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  /* room for ascenders, descenders and serif overhang inside the mask */
+  padding: 0.08em 0.04em 0.12em;
+  margin: -0.08em -0.04em -0.12em;
+}
+.hero-word > span {
+  display: inline-block;
+  animation: heroWordUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+.hero-photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #BF5700;
+  transform: scaleX(0);
+  animation: heroPhotoWipe 1.2s cubic-bezier(0.65, 0, 0.35, 1) 0.2s backwards;
+}
+.hero-photo img,
+.hero-photo canvas {
+  animation: heroPhotoImg 1.6s cubic-bezier(0.22, 1, 0.36, 1) 0.2s backwards;
+}
+.hero-frame {
+  animation: heroFrame 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.7s backwards;
+}
+.hero-float {
+  animation: heroFloat 14s ease-in-out infinite;
+}
+/* Headshot tilts a few degrees toward the cursor (set in Hero.tsx) */
+.hero-tilt {
+  transform: perspective(900px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transition: transform 0.35s ease-out;
+}
+
+/* ---- Buttons: lift on hover, press on click ---- */
+.btn-motion {
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease, color 0.2s ease;
+}
+.btn-motion:hover {
+  transform: translateY(-2px);
+}
+.btn-motion:active {
+  transform: translateY(0) scale(0.97);
+}
+
+/* ---- Cards: springier lift ---- */
+.card {
+  transition: box-shadow 0.3s ease, border-color 0.3s ease, transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.card:hover {
+  transform: translateY(-4px);
+}
+
+/* ---- Rows that slide in one after another inside a revealed card ---- */
+.animate-on-scroll .stagger-row {
+  opacity: 0;
+  transform: translateX(-14px);
+  transition: opacity 0.5s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.animate-on-scroll.in-view .stagger-row {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* ---- Experience timeline: line draws down, dots pop in ---- */
+.timeline-draw {
+  transform: scaleY(0);
+  transform-origin: top center;
+  transition: transform 1.8s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
+}
+.timeline-draw.in-view {
+  transform: scaleY(1);
+}
+.animate-on-scroll .timeline-dot {
+  transform: scale(0);
+  transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.animate-on-scroll.in-view .timeline-dot {
+  transform: scale(1);
+}
+/* Soft pulse on the dots of current roles */
+@keyframes timelinePing {
+  0% { transform: scale(1); opacity: 0.55; }
+  70%, 100% { transform: scale(1.9); opacity: 0; }
+}
+.timeline-ping {
+  position: absolute;
+  inset: -4px;
+  border-radius: 9999px;
+  border: 2px solid #BF5700;
+  pointer-events: none;
+  animation: timelinePing 2.4s ease-out infinite;
+}
+
+/* ---- Visitors who ask for less motion get the static site ---- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .hero-in, .hero-line, .hero-word > span, .hero-photo::after, .hero-photo img, .hero-photo canvas, .hero-frame, .hero-float, .timeline-ping {
+    animation: none !important;
+  }
+  .timeline-ping { display: none; }
+  .animate-on-scroll, .animate-on-scroll .section-overline, .animate-on-scroll .stagger-row,
+  .animate-on-scroll .timeline-dot, .timeline-draw, .hero-tilt, .btn-motion, .card {
+    transition: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
+
+/* ==========================================================================
+   SIGNATURE MOTION: intro curtain, skyline, numbers band, project charts
+   ========================================================================== */
+
+/* How long the hero waits for the intro curtain. Zero once it has played. */
+:root { --intro-delay: 1150ms; }
+html[data-intro='seen'] { --intro-delay: 0ms; }
+
+/* ---- Intro curtain ---- */
+@keyframes introLift {
+  to { transform: translateY(-100%); }
+}
+.intro-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #333F48;
+  pointer-events: none;
+  animation: introLift 0.75s cubic-bezier(0.76, 0, 0.24, 1) 1.05s forwards;
+}
+html[data-intro='seen'] .intro-curtain { display: none; }
+.intro-letters {
+  display: block;
+  overflow: hidden;
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: clamp(64px, 10vw, 128px);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+.intro-letters > span {
+  display: inline-block;
+  animation: heroWordUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.1s backwards;
+}
+.intro-rule {
+  display: block;
+  height: 3px;
+  margin-top: 6px;
+  border-radius: 2px;
+  background: #BF5700;
+  transform-origin: left center;
+  animation: heroLine 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.4s backwards;
+}
+
+/* Hero pieces wait for the curtain */
+.hero-line { animation-delay: var(--intro-delay, 0ms); }
+.hero-photo::after,
+.hero-photo img,
+.hero-photo canvas { animation-delay: calc(var(--intro-delay, 0ms) + 200ms); }
+.hero-frame { animation-delay: calc(var(--intro-delay, 0ms) + 1000ms); }
+
+/* ---- Skyline ---- */
+@keyframes skylineDraw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes skylineShow {
+  to { opacity: var(--show, 1); }
+}
+@keyframes skylineSway {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(3deg); }
+}
+/* Everything starts hidden and plays once the skyline scrolls into view
+   (Skyline.tsx adds .is-drawing). */
+.skyline-outline {
+  opacity: 0.6;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.skyline-window { opacity: 0; --show: 0.38; }
+.skyline-floor { opacity: 0; --show: 0.6; }
+.skyline-crane { opacity: 0.75; }
+.skyline-crane-line {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.skyline-hook {
+  opacity: 0;
+  transform-box: view-box;
+  transform-origin: 1086px 28px;
+}
+.skyline.is-drawing .skyline-outline {
+  animation: skylineDraw 2.8s cubic-bezier(0.45, 0, 0.2, 1) 0.1s forwards;
+}
+.skyline.is-drawing .skyline-window { animation: skylineShow 0.8s ease forwards; }
+.skyline.is-drawing .skyline-floor { animation: skylineShow 0.4s ease forwards; }
+.skyline.is-drawing .skyline-crane-line { animation: skylineDraw 1.2s ease-out 1.9s forwards; }
+.skyline.is-drawing .skyline-hook {
+  animation:
+    skylineShow 0.5s ease 3s forwards,
+    skylineSway 5s ease-in-out 3s infinite;
+}
+
+/* ---- Numbers band ---- */
+.stat-rule {
+  width: 40px;
+  height: 3px;
+  margin: 14px 0 12px;
+  border-radius: 2px;
+  background: #BF5700;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.5s;
+}
+.stat-item.in-view .stat-rule { transform: scaleX(1); }
+
+/* ---- Project mini charts (only animate once .is-playing is set) ---- */
+@keyframes chartGrow {
+  from { transform: scaleY(0); }
+}
+@keyframes chartWipe {
+  from { transform: scaleX(0); }
+}
+@keyframes chartPop {
+  from { transform: scale(0); }
+}
+.project-chart .chart-grow,
+.project-chart .chart-wipe,
+.project-chart .chart-pop {
+  transform-box: fill-box;
+}
+.project-chart .chart-grow { transform-origin: center bottom; }
+.project-chart .chart-wipe { transform-origin: left center; }
+.project-chart .chart-pop { transform-origin: center; }
+.project-chart .chart-draw { stroke-dasharray: 1; }
+
+.project-chart.is-playing .chart-grow { animation: chartGrow 0.7s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+.project-chart.is-playing .chart-wipe { animation: chartWipe 0.6s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+.project-chart.is-playing .chart-pop { animation: chartPop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) backwards; }
+.project-chart.is-playing .chart-draw { animation: skylineDraw 1s ease-out backwards; }
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --intro-delay: 0ms; }
+  .intro-curtain { display: none; }
+  .skyline-outline, .skyline-crane-line { stroke-dashoffset: 0; }
+  .skyline-window { opacity: 0.38; }
+  .skyline-floor { opacity: 0.6; }
+  .skyline-hook { opacity: 1; }
+  .skyline-outline, .skyline-window, .skyline-floor, .skyline-crane-line, .skyline-hook,
+  .project-chart .chart-grow, .project-chart .chart-wipe, .project-chart .chart-pop, .project-chart .chart-draw {
+    animation: none !important;
+  }
+  .stat-rule { transition: none; transform: scaleX(1); }
+}
+
+/* ==========================================================================
+   3D: hero figure and the building beside the page
+   ========================================================================== */
+
+.figure-stage {
+  background: radial-gradient(120% 85% at 50% 18%, #FDFBF8 0%, #F1EADF 55%, #E5DACB 100%);
+}
+.figure-bubble {
+  opacity: 0;
+  transform: translateX(-8px) scale(0.92);
+  transform-origin: right center;
+  transition: opacity 0.25s ease, transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.figure-bubble.is-on {
+  opacity: 1;
+  transform: translateX(0) scale(1);
+}
+/* Tail points right, toward his head */
+.figure-bubble::after {
+  content: '';
+  position: absolute;
+  right: -5px;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  background: #FFFFFF;
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.building-zone {
+  background-color: #F8F5F0;
+  background-image:
+    linear-gradient(rgba(51, 63, 72, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(51, 63, 72, 0.045) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+/* Sections sit above the building and let it show through */
+.building-zone > section {
+  position: relative;
+  z-index: 1;
+  background: transparent !important;
+}
+/* The building is a faint backdrop behind the centered content */
+.building-stage canvas {
+  opacity: 0.22;
+}
+
+/* Cards turn slightly see-through so the tower reads behind them.
+   No backdrop blur: blurring a moving 3D scene every frame is what made it lag. */
+.building-zone .card {
+  background-color: rgba(255, 255, 255, 0.92);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .figure-bubble { transition: none; }
+}
+
+/* IRR slider under the 3D figure: red (losing) to green (home run) track */
+.irr-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 8px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #B42318 0%, #BF5700 30%, #D9C9A8 45%, #3F8F5A 75%, #1F6F43 100%);
+  cursor: pointer;
+}
+.irr-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: #FFFFFF;
+  border: 3px solid #333F48;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+.irr-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #FFFFFF;
+  border: 3px solid #333F48;
+}
+.irr-slider:focus-visible { outline: 2px solid #BF5700; outline-offset: 4px; }

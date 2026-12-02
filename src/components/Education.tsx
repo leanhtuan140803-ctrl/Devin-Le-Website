@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { education } from '@/data/education';
 import { certifications } from '@/data/leadership';
+import CountUp from '@/components/CountUp';
 
 export default function Education() {
   const ref = useRef<HTMLElement>(null);
@@ -62,7 +63,9 @@ export default function Education() {
             <div className="grid grid-cols-2 gap-4 mb-6">
               <div className="bg-off-white rounded-lg p-4">
                 <div className="text-xs text-medium-gray uppercase tracking-wider mb-1">GPA</div>
-                <div className="font-serif text-2xl font-bold text-burnt-orange">{education.gpa}</div>
+                <div className="font-serif text-2xl font-bold text-burnt-orange">
+                  <CountUp value={education.gpa} start={inView} />
+                </div>
               </div>
               <div className="bg-off-white rounded-lg p-4">
                 <div className="text-xs text-medium-gray uppercase tracking-wider mb-1">Expected</div>
@@ -114,7 +117,8 @@ export default function Education() {
               {education.coursework.map((course, i) => (
                 <li
                   key={course}
-                  className="flex items-center gap-3 py-3 border-b border-light-gray last:border-0"
+                  className="flex items-center gap-3 py-3 border-b border-light-gray last:border-0 stagger-row"
+                  style={{ transitionDelay: `${350 + i * 90}ms` }}
                 >
                   <span
                     className="w-7 h-7 rounded-full bg-burnt-orange/10 text-burnt-orange text-xs font-bold flex items-center justify-center flex-shrink-0"
@@ -165,6 +169,10 @@ export default function Education() {
                     <span className="flex-shrink-0 px-3 py-1.5 bg-burnt-orange/20 text-burnt-orange text-xs font-semibold rounded-full whitespace-nowrap">
                       In progress
                     </span>
+                  ) : !cert.credentialUrl ? (
+                    <span className="flex-shrink-0 px-3 py-1.5 bg-white/10 text-white text-xs font-semibold rounded-full whitespace-nowrap">
+                      Completed
+                    </span>
                   ) : (
                     <a
                       href={cert.credentialUrl}
@@ -179,6 +187,7 @@ export default function Education() {
               ))}
             </div>
           </div>
+
         </div>
       </div>
     </section>

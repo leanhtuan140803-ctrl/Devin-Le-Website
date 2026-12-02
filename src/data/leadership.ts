@@ -32,8 +32,10 @@ export const certifications = [
     credentialUrl: '/documents/argus-enterprise-certificate.jpg',
   },
   {
-    name: 'A.CRE Accelerator',
+    name: 'A.CRE Real Estate Financial Modeling Accelerator',
     issuer: 'Adventures in CRE',
-    inProgress: true,
+    // 17-course Real Estate Financial Modeling Accelerator, completed Dec 1, 2026
+    inProgress: false,
+    credentialUrl: '/documents/acre-accelerator-certificate.png',
   },
 ];

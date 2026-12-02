@@ -90,8 +90,15 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="en" className={`${inter.variable} ${playfair.variable}`}>
+    <html lang="en" className={`${inter.variable} ${playfair.variable}`} suppressHydrationWarning>
       <head>
+        {/* Intro curtain plays once per browser session; later loads skip it (see globals.css) */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "(function(){try{if(sessionStorage.getItem('dl-intro')){document.documentElement.setAttribute('data-intro','seen')}else{sessionStorage.setItem('dl-intro','1')}}catch(e){}})()",
+          }}
+        />
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
         <script
           type="application/ld+json"
