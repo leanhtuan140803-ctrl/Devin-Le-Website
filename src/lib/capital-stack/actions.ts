@@ -1,5 +1,5 @@
 // Assumption changes that carry rules of their own, ported from the exhibit's event handlers and applyPresetTo in
-// public/exhibits/capital-stack-model.html. Each returns a new state and leaves the one passed in untouched.
+// the original model (kept for tests in __tests__/reference-model.html). Each returns a new state and leaves the one passed in untouched.
 import { buildContext, calcScenario } from './engine.ts';
 import { DEBT_BY_DEFAULT, JUNIOR_TYPES, PRESETS } from './model.ts';
 import type { CapState, JuniorType, Preset, PresetKey, Scenario, Sizing } from './model.ts';

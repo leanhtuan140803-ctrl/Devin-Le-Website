@@ -1,5 +1,5 @@
 // Capital stack model: the assumption set, its defaults and the fixed classifications.
-// Ported from public/exhibits/capital-stack-model.html, which stays the source of truth: every number, rule and
+// Ported from the original model (kept for tests in __tests__/reference-model.html), which stays the source of truth: every number, rule and
 // default here matches the exhibit, and the tests compare against the exhibit's own code. Only display text differs,
 // where the exhibit used dashes as punctuation.
 

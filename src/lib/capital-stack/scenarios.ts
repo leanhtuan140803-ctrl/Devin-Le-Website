@@ -1,6 +1,6 @@
 // Scenario management, loading a saved or shared state, and the share link. Ported from the exhibit's handlers
 // (addscen, dupscen, renamescen, resetscen, delscen, addsponsor, addother) and migrate() in
-// public/exhibits/capital-stack-model.html. Each returns a new state and leaves the one passed in untouched.
+// the original model (kept for tests in __tests__/reference-model.html). Each returns a new state and leaves the one passed in untouched.
 //
 // One deliberate difference, approved in review: a reset keeps the scenario's own id. The exhibit gives the reset
 // scenario A's or B's id, which can leave two scenarios sharing an id and repoint the sensitivity tables.

@@ -6,7 +6,7 @@
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 
-const FILE = new URL('../../../../public/exhibits/capital-stack-model.html', import.meta.url);
+const FILE = new URL('./reference-model.html', import.meta.url);
 const html = readFileSync(FILE, 'utf8');
 const lines = html.slice(html.indexOf('<script>') + '<script>'.length, html.lastIndexOf('</script>')).split('\n');
 
@@ -64,7 +64,7 @@ const document = {
 };
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
-export const X: any = vm.runInContext(source, vm.createContext({ document }), { filename: 'capital-stack-model.html' });
+export const X: any = vm.runInContext(source, vm.createContext({ document }), { filename: 'reference-model.html' });
 
 /** Point the exhibit at a copy of a state, so neither side can change the other's. */
 export function useState(s: unknown): void { X.setState(JSON.parse(JSON.stringify(s))); }

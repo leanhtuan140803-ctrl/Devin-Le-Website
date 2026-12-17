@@ -1,6 +1,6 @@
 // Figures the exhibit computes inside its renderers: the sensitivity tables, the base rate cases, the comparison's
 // lowest-cost marker and the summary spreads. Ported from renderSensitivity, renderSOFRTable, renderComparison,
-// renderMatrix, renderPresentClose and renderMast in public/exhibits/capital-stack-model.html.
+// renderMatrix, renderPresentClose and renderMast in the original model (kept for tests in __tests__/reference-model.html).
 import { calcScenario, parseList } from './engine.ts';
 import type { Context, Range, ScenarioResult } from './engine.ts';
 import type { CapState } from './model.ts';

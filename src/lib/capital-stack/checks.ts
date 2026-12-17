@@ -1,5 +1,5 @@
 // Model checks and the assumptions still to confirm. Ports validate() and confirmations() from
-// public/exhibits/capital-stack-model.html: the same conditions, thresholds and order. They return codes and values
+// the original model (kept for tests in __tests__/reference-model.html): the same conditions, thresholds and order. They return codes and values
 // rather than sentences, so the page can write its own wording; the exhibit's sentences use dash punctuation.
 import { OTHER_CLASSES } from './model.ts';
 import type { CapState, OtherClass } from './model.ts';

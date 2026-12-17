@@ -1,6 +1,6 @@
 // Capital stack engine: one function of (scenario, context, overrides) per structure.
 // A line-by-line port of buildContext, effectiveBase, seniorRateOf, juniorRatePair, avgOutstanding and calcScenario in
-// public/exhibits/capital-stack-model.html. Formulas, operation order and input coercion are kept as the exhibit
+// the original model (kept for tests in __tests__/reference-model.html). Formulas, operation order and input coercion are kept as the exhibit
 // has them, so results match it to the last bit. Do not "improve" them here: change the exhibit's math first, if ever.
 import { JUNIOR_TYPES, OTHER_CLASSES } from './model.ts';
 import type { CapState, OtherClass, Scenario, SponsorBasis } from './model.ts';
