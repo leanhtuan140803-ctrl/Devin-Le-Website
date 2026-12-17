@@ -47,7 +47,7 @@ export const projects: Project[] = [
       'Underwriting',
       'Claude Code',
     ],
-    documentPath: '/exhibits/capital-stack-model.html',
+    documentPath: '/capital-stack-institutional',
   },
   {
     title: 'Interactive JV Promote Waterfall',
