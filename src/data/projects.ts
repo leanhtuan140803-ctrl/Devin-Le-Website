@@ -97,7 +97,7 @@ export const projects: Project[] = [
       'Design and active management of a simulated hedge fund portfolio with an alpha-generating strategy, benchmarked against the S&P 500.',
     bullets: [
       'Designed and actively managed a simulated hedge fund portfolio with an investment strategy intended to generate alpha.',
-      'Maintained portfolio tracking error within the 5%–20% range relative to the S&P 500 throughout the holding period.',
+      'Maintained portfolio tracking error within the 5% to 20% range relative to the S&P 500 throughout the holding period.',
       'Prepared a client-facing investment pitch deck outlining the portfolio strategy, positioning rationale, and performance results.',
       'Evaluated risk metrics, factor exposure, and risk-adjusted performance relative to the benchmark.',
       'Used the analysis to support simulated capital-allocation recommendations.',

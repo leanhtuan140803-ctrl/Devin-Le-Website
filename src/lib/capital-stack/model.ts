@@ -93,7 +93,7 @@ export function defaultState(): CapState {
   return {
     meta: { version: 1, precision: 'm', showSOFR: false, mode: 'edit' },
     project: {
-      name: '316-Unit Affordable / Workforce Housing',
+      name: '316-Unit Affordable Housing',
       location: 'Austin, TX',
       asOf: 'June 2026',
       units: 316,

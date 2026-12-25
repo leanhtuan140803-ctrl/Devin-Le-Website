@@ -1,0 +1,27 @@
+"Term 5: fund style catch-up. After the 8% pref, the GP takes 100% until its promote is 20% of the profit."
+"GP co-invest",0.1
+"Hurdle (annual IRR)",0.08
+"Promote above the hurdle",0.2
+"GP share during the catch-up",1
+
+
+
+
+
+"Promote is GP cash above its 10% pro rata share. Target = 20% x (1 - 10%) of profit, the share the 72 / 28 split pays above 8%. Catch-up X = (target x profit - promote so far) / (100% - 10% - target)."
+
+"Period","Date","Property cash flow","LP contribution","GP contribution","Hurdle account, start","Pref accrued","Tier 1 LP","Tier 1 GP","Hurdle account, end","Cash after tier 1","Partners contributed to date","LP paid before this period","GP paid before this period","Profit distributed so far","Promote so far","Catch-up needed","Catch-up paid","Catch-up GP","Catch-up LP","Cash after catch-up","Tier 2 LP (above 8%)","Tier 2 GP (above 8%)","LP cash (Excel)","GP cash (Excel)","LP net cash (Excel)","GP net cash (Excel)","LP cash (engine)","GP cash (engine)","LP difference","GP difference"
+0,"=DATE(2025,1,1)",-1000000,"=-MIN(C14,0)*(1-$B$2)","=-MIN(C14,0)*$B$2","=0","=F14*$B$3","=MAX(MIN(F14+G14,C14*(1-$B$2)),0)","=H14/(1-$B$2)*$B$2","=F14+G14+D14-0-H14","=MAX(C14-(H14+I14),0)","=0+D14+E14","=0+0","=0+0","=M14+H14+N14+I14-L14","=N14+I14-$B$2*(M14+H14+N14+I14)","=($B$4*(1-$B$2)*O14-P14)/($B$5-$B$2-$B$4*(1-$B$2))","=IF(Q14>0.000001,MIN(Q14,K14),0)","=R14*$B$5","=R14-S14","=MAX(K14-R14,0)","=U14*(1-($B$4+$B$2*(1-$B$4)))","=V14/(1-($B$4+$B$2*(1-$B$4)))*($B$4+$B$2*(1-$B$4))","=H14+T14+V14","=I14+S14+W14","=X14-D14","=Y14-E14",0,0,"=X14-AB14","=Y14-AC14"
+1,"=DATE(2025,12,31)",60000,"=-MIN(C15,0)*(1-$B$2)","=-MIN(C15,0)*$B$2","=J14","=F15*$B$3","=MAX(MIN(F15+G15,C15*(1-$B$2)),0)","=H15/(1-$B$2)*$B$2","=F15+G15+D15-0-H15","=MAX(C15-(H15+I15),0)","=L14+D15+E15","=M14+X14","=N14+Y14","=M15+H15+N15+I15-L15","=N15+I15-$B$2*(M15+H15+N15+I15)","=($B$4*(1-$B$2)*O15-P15)/($B$5-$B$2-$B$4*(1-$B$2))","=IF(Q15>0.000001,MIN(Q15,K15),0)","=R15*$B$5","=R15-S15","=MAX(K15-R15,0)","=U15*(1-($B$4+$B$2*(1-$B$4)))","=V15/(1-($B$4+$B$2*(1-$B$4)))*($B$4+$B$2*(1-$B$4))","=H15+T15+V15","=I15+S15+W15","=X15-D15","=Y15-E15",54000,6000,"=X15-AB15","=Y15-AC15"
+2,"=DATE(2026,12,31)",60000,"=-MIN(C16,0)*(1-$B$2)","=-MIN(C16,0)*$B$2","=J15","=F16*$B$3","=MAX(MIN(F16+G16,C16*(1-$B$2)),0)","=H16/(1-$B$2)*$B$2","=F16+G16+D16-0-H16","=MAX(C16-(H16+I16),0)","=L15+D16+E16","=M15+X15","=N15+Y15","=M16+H16+N16+I16-L16","=N16+I16-$B$2*(M16+H16+N16+I16)","=($B$4*(1-$B$2)*O16-P16)/($B$5-$B$2-$B$4*(1-$B$2))","=IF(Q16>0.000001,MIN(Q16,K16),0)","=R16*$B$5","=R16-S16","=MAX(K16-R16,0)","=U16*(1-($B$4+$B$2*(1-$B$4)))","=V16/(1-($B$4+$B$2*(1-$B$4)))*($B$4+$B$2*(1-$B$4))","=H16+T16+V16","=I16+S16+W16","=X16-D16","=Y16-E16",54000,6000,"=X16-AB16","=Y16-AC16"
+3,"=DATE(2027,12,31)",60000,"=-MIN(C17,0)*(1-$B$2)","=-MIN(C17,0)*$B$2","=J16","=F17*$B$3","=MAX(MIN(F17+G17,C17*(1-$B$2)),0)","=H17/(1-$B$2)*$B$2","=F17+G17+D17-0-H17","=MAX(C17-(H17+I17),0)","=L16+D17+E17","=M16+X16","=N16+Y16","=M17+H17+N17+I17-L17","=N17+I17-$B$2*(M17+H17+N17+I17)","=($B$4*(1-$B$2)*O17-P17)/($B$5-$B$2-$B$4*(1-$B$2))","=IF(Q17>0.000001,MIN(Q17,K17),0)","=R17*$B$5","=R17-S17","=MAX(K17-R17,0)","=U17*(1-($B$4+$B$2*(1-$B$4)))","=V17/(1-($B$4+$B$2*(1-$B$4)))*($B$4+$B$2*(1-$B$4))","=H17+T17+V17","=I17+S17+W17","=X17-D17","=Y17-E17",54000,6000,"=X17-AB17","=Y17-AC17"
+4,"=DATE(2028,12,31)",60000,"=-MIN(C18,0)*(1-$B$2)","=-MIN(C18,0)*$B$2","=J17","=F18*$B$3","=MAX(MIN(F18+G18,C18*(1-$B$2)),0)","=H18/(1-$B$2)*$B$2","=F18+G18+D18-0-H18","=MAX(C18-(H18+I18),0)","=L17+D18+E18","=M17+X17","=N17+Y17","=M18+H18+N18+I18-L18","=N18+I18-$B$2*(M18+H18+N18+I18)","=($B$4*(1-$B$2)*O18-P18)/($B$5-$B$2-$B$4*(1-$B$2))","=IF(Q18>0.000001,MIN(Q18,K18),0)","=R18*$B$5","=R18-S18","=MAX(K18-R18,0)","=U18*(1-($B$4+$B$2*(1-$B$4)))","=V18/(1-($B$4+$B$2*(1-$B$4)))*($B$4+$B$2*(1-$B$4))","=H18+T18+V18","=I18+S18+W18","=X18-D18","=Y18-E18",54000,6000,"=X18-AB18","=Y18-AC18"
+5,"=DATE(2029,12,31)",1460000,"=-MIN(C19,0)*(1-$B$2)","=-MIN(C19,0)*$B$2","=J18","=F19*$B$3","=MAX(MIN(F19+G19,C19*(1-$B$2)),0)","=H19/(1-$B$2)*$B$2","=F19+G19+D19-0-H19","=MAX(C19-(H19+I19),0)","=L18+D19+E19","=M18+X18","=N18+Y18","=M19+H19+N19+I19-L19","=N19+I19-$B$2*(M19+H19+N19+I19)","=($B$4*(1-$B$2)*O19-P19)/($B$5-$B$2-$B$4*(1-$B$2))","=IF(Q19>0.000001,MIN(Q19,K19),0)","=R19*$B$5","=R19-S19","=MAX(K19-R19,0)","=U19*(1-($B$4+$B$2*(1-$B$4)))","=V19/(1-($B$4+$B$2*(1-$B$4)))*($B$4+$B$2*(1-$B$4))","=H19+T19+V19","=I19+S19+W19","=X19-D19","=Y19-E19",1187999.9999999998,272000,"=X19-AB19","=Y19-AC19"
+"Total",,"=SUM(C14:C19)",,,,,,,,,,,,,,,,,,,,,"=SUM(X14:X19)","=SUM(Y14:Y19)","=SUM(Z14:Z19)","=SUM(AA14:AA19)","=SUM(AB14:AB19)","=SUM(AC14:AC19)","=SUM(AD14:AD19)","=SUM(AE14:AE19)"
+
+"Check","Excel","Engine","Difference"
+"LP IRR","=XIRR(Z14:Z19,B14:B19)",0.10239530395625816,"=B23-C23"
+"GP IRR","=XIRR(AA14:AA19,B14:B19)",0.25884001847713384,"=B24-C24"
+"LP multiple","=SUMIF(Z14:Z19,"">0"")/-SUMIF(Z14:Z19,""<0"")",1.5599999999999998,"=B25-C25"
+"GP multiple","=SUMIF(AA14:AA19,"">0"")/-SUMIF(AA14:AA19,""<0"")",2.96,"=B26-C26"
+"LP plus GP net equals property cash flow","=SUM(Z14:Z19)+SUM(AA14:AA19)-SUM(C14:C19)",0,"=B27-C27"

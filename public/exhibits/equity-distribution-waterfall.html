@@ -65,6 +65,8 @@ p{max-width:74ch}
   display:flex;flex-wrap:wrap;gap:14px 28px;align-items:flex-end;justify-content:space-between}
 .topbar h1{color:#fff}
 .topbar .sub{color:#c9d6e6;font-size:13.5px;margin-top:6px;max-width:60ch}
+.topbar .home{display:inline-block;margin-bottom:6px;color:#c9d6e6;font-size:13px;text-decoration:none}
+.topbar .home:hover{color:#fff;text-decoration:underline}
 .tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .badge{display:inline-flex;align-items:center;gap:8px;font-size:10.5px;font-weight:700;letter-spacing:.13em;
   text-transform:uppercase;color:#e8dcc0;border:1px solid rgba(150,112,44,.9);background:rgba(150,112,44,.28);
@@ -454,6 +456,7 @@ footer p+p{margin-top:6px}
    ============================================================ */
 @media print{
   @page{margin:12mm}
+  .topbar .home{display:none}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   body{background:#fff;font-size:9.5pt;padding-bottom:0}
   .topbar-in,.layout{max-width:none;padding-left:0;padding-right:0}
@@ -505,6 +508,7 @@ footer p+p{margin-top:6px}
 <header class="topbar">
   <div class="topbar-in">
     <div>
+      <a class="home" href="/">Devin Le</a>
       <h1>Equity Distribution Waterfall</h1>
       <p class="sub">How cash from a real estate joint venture is divided between the sponsor and its
         investor as each return threshold is cleared.</p>

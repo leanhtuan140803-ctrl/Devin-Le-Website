@@ -548,6 +548,7 @@ function Loaded({ init }: { init: Init }) {
       <style>{'@media print { body { background: #fff !important; } }'}</style>
       <div className={`${pe.toolbar} noPrint`}>
         <div className="mx-auto flex flex-wrap items-center gap-x-6 gap-y-2 px-5 py-2 sm:px-8" style={{ maxWidth: 'var(--page-w)' }}>
+          <a href="/" className="shrink-0 text-[15px] font-semibold text-[var(--ink)] no-underline hover:underline" style={{ fontFamily: 'var(--serif)' }} title="Back to the homepage">Devin Le</a>
           <span role="status" aria-live="polite" className="min-w-0 flex-1 truncate text-[12px] text-[var(--muted)]">{msg}</span>
           <div className="ml-auto flex flex-wrap items-center gap-2">
             {view === 'summary' && (running

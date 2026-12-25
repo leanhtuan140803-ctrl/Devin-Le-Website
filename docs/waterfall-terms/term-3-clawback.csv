@@ -1,0 +1,30 @@
+"Term 3: IRR lookback with clawback. A refinance pays promote in year 2; a capital call and a weak sale follow."
+"GP co-invest",0.1
+"Hurdle (annual IRR)",0.08
+"Promote above the hurdle",0.2
+"Assumed GP tax rate",0.25
+
+
+
+
+
+"At the final distribution the LP is short of 8% on all of its cash. The GP returns promote to cover it, capped at the promote it received above 8%, after a 25% assumed tax."
+
+"Period","Date","Property cash flow","LP contribution","GP contribution","Hurdle account, start","Pref accrued","Tier 1 LP","Tier 1 GP","Hurdle account, end","Cash after tier 1","Tier 2 LP (above 8%)","Tier 2 GP (above 8%)","Promote paid above 8%","LP cash before clawback","LP net before clawback","LP net, value at exit at 8%","Clawback to LP","LP cash (Excel)","GP cash (Excel)","LP net cash (Excel)","GP net cash (Excel)","LP cash (engine)","GP cash (engine)","LP difference","GP difference"
+0,"=DATE(2025,1,1)",-1000000,"=-MIN(C14,0)*(1-$B$2)","=-MIN(C14,0)*$B$2","=0","=F14*$B$3","=MAX(MIN(F14+G14,C14*(1-$B$2)),0)","=H14/(1-$B$2)*$B$2","=F14+G14+D14-0-H14","=MAX(C14-(H14+I14),0)","=K14*(1-($B$4+$B$2*(1-$B$4)))","=L14/(1-($B$4+$B$2*(1-$B$4)))*($B$4+$B$2*(1-$B$4))","=(L14+M14)*(($B$4+$B$2*(1-$B$4))-$B$2)","=H14+L14","=O14-D14","=P14*(1+$B$3)^(5-A14)",0,"=O14+R14","=I14+M14-R14","=S14-D14","=T14-E14",0,0,"=S14-W14","=T14-X14"
+1,"=DATE(2025,12,31)",50000,"=-MIN(C15,0)*(1-$B$2)","=-MIN(C15,0)*$B$2","=J14","=F15*$B$3","=MAX(MIN(F15+G15,C15*(1-$B$2)),0)","=H15/(1-$B$2)*$B$2","=F15+G15+D15-0-H15","=MAX(C15-(H15+I15),0)","=K15*(1-($B$4+$B$2*(1-$B$4)))","=L15/(1-($B$4+$B$2*(1-$B$4)))*($B$4+$B$2*(1-$B$4))","=(L15+M15)*(($B$4+$B$2*(1-$B$4))-$B$2)","=H15+L15","=O15-D15","=P15*(1+$B$3)^(5-A15)",0,"=O15+R15","=I15+M15-R15","=S15-D15","=T15-E15",45000,5000,"=S15-W15","=T15-X15"
+2,"=DATE(2026,12,31)",1300000,"=-MIN(C16,0)*(1-$B$2)","=-MIN(C16,0)*$B$2","=J15","=F16*$B$3","=MAX(MIN(F16+G16,C16*(1-$B$2)),0)","=H16/(1-$B$2)*$B$2","=F16+G16+D16-0-H16","=MAX(C16-(H16+I16),0)","=K16*(1-($B$4+$B$2*(1-$B$4)))","=L16/(1-($B$4+$B$2*(1-$B$4)))*($B$4+$B$2*(1-$B$4))","=(L16+M16)*(($B$4+$B$2*(1-$B$4))-$B$2)","=H16+L16","=O16-D16","=P16*(1+$B$3)^(5-A16)",0,"=O16+R16","=I16+M16-R16","=S16-D16","=T16-E16",1136232,163768,"=S16-W16","=T16-X16"
+3,"=DATE(2027,12,31)",-600000,"=-MIN(C17,0)*(1-$B$2)","=-MIN(C17,0)*$B$2","=J16","=F17*$B$3","=MAX(MIN(F17+G17,C17*(1-$B$2)),0)","=H17/(1-$B$2)*$B$2","=F17+G17+D17-0-H17","=MAX(C17-(H17+I17),0)","=K17*(1-($B$4+$B$2*(1-$B$4)))","=L17/(1-($B$4+$B$2*(1-$B$4)))*($B$4+$B$2*(1-$B$4))","=(L17+M17)*(($B$4+$B$2*(1-$B$4))-$B$2)","=H17+L17","=O17-D17","=P17*(1+$B$3)^(5-A17)",0,"=O17+R17","=I17+M17-R17","=S17-D17","=T17-E17",0,0,"=S17-W17","=T17-X17"
+4,"=DATE(2028,12,31)",30000,"=-MIN(C18,0)*(1-$B$2)","=-MIN(C18,0)*$B$2","=J17","=F18*$B$3","=MAX(MIN(F18+G18,C18*(1-$B$2)),0)","=H18/(1-$B$2)*$B$2","=F18+G18+D18-0-H18","=MAX(C18-(H18+I18),0)","=K18*(1-($B$4+$B$2*(1-$B$4)))","=L18/(1-($B$4+$B$2*(1-$B$4)))*($B$4+$B$2*(1-$B$4))","=(L18+M18)*(($B$4+$B$2*(1-$B$4))-$B$2)","=H18+L18","=O18-D18","=P18*(1+$B$3)^(5-A18)",0,"=O18+R18","=I18+M18-R18","=S18-D18","=T18-E18",27000,3000,"=S18-W18","=T18-X18"
+5,"=DATE(2029,12,31)",400000,"=-MIN(C19,0)*(1-$B$2)","=-MIN(C19,0)*$B$2","=J18","=F19*$B$3","=MAX(MIN(F19+G19,C19*(1-$B$2)),0)","=H19/(1-$B$2)*$B$2","=F19+G19+D19-0-H19","=MAX(C19-(H19+I19),0)","=K19*(1-($B$4+$B$2*(1-$B$4)))","=L19/(1-($B$4+$B$2*(1-$B$4)))*($B$4+$B$2*(1-$B$4))","=(L19+M19)*(($B$4+$B$2*(1-$B$4))-$B$2)","=H19+L19","=O19-D19","=P19*(1+$B$3)^(5-A19)","=MIN(MAX(-SUM(Q14:Q19),0),SUM(N14:N19)*(1-$B$5))","=O19+R19","=I19+M19-R19","=S19-D19","=T19-E19",385326,14673.999999999993,"=S19-W19","=T19-X19"
+"Total",,"=SUM(C14:C19)",,,,,,,,,,,,,,,,"=SUM(S14:S19)","=SUM(T14:T19)","=SUM(U14:U19)","=SUM(V14:V19)","=SUM(W14:W19)","=SUM(X14:X19)","=SUM(Y14:Y19)","=SUM(Z14:Z19)"
+
+"Check","Excel","Engine","Difference"
+"LP IRR","=XIRR(U14:U19,B14:B19)",0.06466872907576307,"=B23-C23"
+"GP IRR","=XIRR(V14:V19,B14:B19)",0.13578857589650056,"=B24-C24"
+"LP multiple","=SUMIF(U14:U19,"">0"")/-SUMIF(U14:U19,""<0"")",1.1066375,"=B25-C25"
+"GP multiple","=SUMIF(V14:V19,"">0"")/-SUMIF(V14:V19,""<0"")",1.1652625,"=B26-C26"
+"LP plus GP net equals property cash flow","=SUM(U14:U19)+SUM(V14:V19)-SUM(C14:C19)",0,"=B27-C27"
+"LP shortfall at exit","=MAX(-SUM(Q14:Q19),0)",70544.1807360003,"=B28-C28"
+"Promote held above 8%","=SUM(N14:N19)",33768.00000000001,"=B29-C29"
+"Clawback paid","=R19",25326.000000000007,"=B30-C30"

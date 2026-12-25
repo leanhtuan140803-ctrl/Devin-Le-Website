@@ -2,21 +2,20 @@ import Link from 'next/link';
 
 export default function NotFound() {
   return (
-    <div className="min-h-screen bg-off-white flex items-center justify-center px-6">
-      <div className="text-center max-w-md">
-        <div className="section-overline mx-auto mb-6" />
-        <h1 className="font-serif text-7xl font-bold text-charcoal mb-4">404</h1>
-        <h2 className="font-serif text-2xl text-charcoal mb-4">Page Not Found</h2>
-        <p className="text-charcoal-light mb-8">
-          The page you&apos;re looking for doesn&apos;t exist. It may have been moved or removed.
+    <main className="flex min-h-screen items-center bg-white px-6 text-ink">
+      <div className="mx-auto w-full max-w-xl border-t-2 border-navy pt-5">
+        <p className="text-sm text-muted">Error 404</p>
+        <h1 className="mt-1 font-serif text-4xl font-semibold leading-tight text-navy">This page is not on file</h1>
+        <p className="mt-4 leading-relaxed">
+          The page you asked for does not exist or has been removed. The exhibits and everything else are on the homepage.
         </p>
         <Link
           href="/"
-          className="inline-flex items-center gap-2 bg-burnt-orange text-white px-6 py-3 rounded font-medium hover:bg-burnt-orange-dark transition-colors focus-visible:ring-2 focus-visible:ring-burnt-orange focus-visible:ring-offset-2"
+          className="mt-8 inline-flex min-h-[44px] items-center rounded-sm bg-navy px-5 font-medium text-white transition-colors hover:bg-[#0b2f63]"
         >
-          ← Back to Home
+          Go to the homepage
         </Link>
       </div>
-    </div>
+    </main>
   );
 }

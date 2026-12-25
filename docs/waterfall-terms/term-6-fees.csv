@@ -1,0 +1,28 @@
+"Term 6: sponsor fees. 1% acquisition fee, 1.5% a year asset management, 1% disposition. Fees are GP cash."
+"GP co-invest",0.1
+"Hurdle (annual IRR)",0.08
+"Promote above the hurdle",0.2
+"Acquisition fee",0.01
+"Asset management fee a year",0.015
+"Disposition fee",0.01
+"Sale price",1400000
+
+
+"The partners fund the acquisition fee pro rata on top of the equity. Asset management accrues on contributed equity and is paid first from cash; disposition comes off the sale. The waterfall gets what is left."
+
+"Period","Date","Property cash flow","Acquisition fee","LP contribution","GP contribution","Equity contributed before this period","Asset management owed","Asset management paid","Asset management unpaid","Disposition fee","Cash to the waterfall","Hurdle account, start","Pref accrued","Tier 1 LP","Tier 1 GP","Hurdle account, end","Cash after tier 1","Tier 2 LP (above 8%)","Tier 2 GP (above 8%)","LP cash (Excel)","GP cash with fees (Excel)","LP net cash (Excel)","GP net cash (Excel)","LP cash (engine)","GP cash (engine)","LP difference","GP difference"
+0,"=DATE(2025,1,1)",-1000000,"=-C14*$B$5","=(-MIN(C14,0)+D14)*(1-$B$2)","=(-MIN(C14,0)+D14)*$B$2","=0-MIN(0,0)",0,"=IF(C14>0,MIN(H14,C14),0)","=H14-I14",0,"=IF(C14>0,C14-I14-K14,C14)","=0","=M14*$B$3","=MAX(MIN(M14+N14,L14*(1-$B$2)),0)","=O14/(1-$B$2)*$B$2","=M14+N14+E14-0-O14","=MAX(L14-(O14+P14),0)","=R14*(1-($B$4+$B$2*(1-$B$4)))","=S14/(1-($B$4+$B$2*(1-$B$4)))*($B$4+$B$2*(1-$B$4))","=O14+S14","=P14+T14+D14+I14+K14","=U14-E14","=V14-F14",0,10000,"=U14-Y14","=V14-Z14"
+1,"=DATE(2025,12,31)",60000,0,"=(-MIN(C15,0)+D15)*(1-$B$2)","=(-MIN(C15,0)+D15)*$B$2","=G14-MIN(C14,0)","=J14+G15*$B$6","=IF(C15>0,MIN(H15,C15),0)","=H15-I15",0,"=IF(C15>0,C15-I15-K15,C15)","=Q14","=M15*$B$3","=MAX(MIN(M15+N15,L15*(1-$B$2)),0)","=O15/(1-$B$2)*$B$2","=M15+N15+E15-0-O15","=MAX(L15-(O15+P15),0)","=R15*(1-($B$4+$B$2*(1-$B$4)))","=S15/(1-($B$4+$B$2*(1-$B$4)))*($B$4+$B$2*(1-$B$4))","=O15+S15","=P15+T15+D15+I15+K15","=U15-E15","=V15-F15",40500,19500,"=U15-Y15","=V15-Z15"
+2,"=DATE(2026,12,31)",60000,0,"=(-MIN(C16,0)+D16)*(1-$B$2)","=(-MIN(C16,0)+D16)*$B$2","=G15-MIN(C15,0)","=J15+G16*$B$6","=IF(C16>0,MIN(H16,C16),0)","=H16-I16",0,"=IF(C16>0,C16-I16-K16,C16)","=Q15","=M16*$B$3","=MAX(MIN(M16+N16,L16*(1-$B$2)),0)","=O16/(1-$B$2)*$B$2","=M16+N16+E16-0-O16","=MAX(L16-(O16+P16),0)","=R16*(1-($B$4+$B$2*(1-$B$4)))","=S16/(1-($B$4+$B$2*(1-$B$4)))*($B$4+$B$2*(1-$B$4))","=O16+S16","=P16+T16+D16+I16+K16","=U16-E16","=V16-F16",40500,19500,"=U16-Y16","=V16-Z16"
+3,"=DATE(2027,12,31)",60000,0,"=(-MIN(C17,0)+D17)*(1-$B$2)","=(-MIN(C17,0)+D17)*$B$2","=G16-MIN(C16,0)","=J16+G17*$B$6","=IF(C17>0,MIN(H17,C17),0)","=H17-I17",0,"=IF(C17>0,C17-I17-K17,C17)","=Q16","=M17*$B$3","=MAX(MIN(M17+N17,L17*(1-$B$2)),0)","=O17/(1-$B$2)*$B$2","=M17+N17+E17-0-O17","=MAX(L17-(O17+P17),0)","=R17*(1-($B$4+$B$2*(1-$B$4)))","=S17/(1-($B$4+$B$2*(1-$B$4)))*($B$4+$B$2*(1-$B$4))","=O17+S17","=P17+T17+D17+I17+K17","=U17-E17","=V17-F17",40500,19500,"=U17-Y17","=V17-Z17"
+4,"=DATE(2028,12,31)",60000,0,"=(-MIN(C18,0)+D18)*(1-$B$2)","=(-MIN(C18,0)+D18)*$B$2","=G17-MIN(C17,0)","=J17+G18*$B$6","=IF(C18>0,MIN(H18,C18),0)","=H18-I18",0,"=IF(C18>0,C18-I18-K18,C18)","=Q17","=M18*$B$3","=MAX(MIN(M18+N18,L18*(1-$B$2)),0)","=O18/(1-$B$2)*$B$2","=M18+N18+E18-0-O18","=MAX(L18-(O18+P18),0)","=R18*(1-($B$4+$B$2*(1-$B$4)))","=S18/(1-($B$4+$B$2*(1-$B$4)))*($B$4+$B$2*(1-$B$4))","=O18+S18","=P18+T18+D18+I18+K18","=U18-E18","=V18-F18",40500,19500,"=U18-Y18","=V18-Z18"
+5,"=DATE(2029,12,31)",1460000,0,"=(-MIN(C19,0)+D19)*(1-$B$2)","=(-MIN(C19,0)+D19)*$B$2","=G18-MIN(C18,0)","=J18+G19*$B$6","=IF(C19>0,MIN(H19,C19),0)","=H19-I19","=MIN($B$8*$B$7,C19-I19)","=IF(C19>0,C19-I19-K19,C19)","=Q18","=M19*$B$3","=MAX(MIN(M19+N19,L19*(1-$B$2)),0)","=O19/(1-$B$2)*$B$2","=M19+N19+E19-0-O19","=MAX(L19-(O19+P19),0)","=R19*(1-($B$4+$B$2*(1-$B$4)))","=S19/(1-($B$4+$B$2*(1-$B$4)))*($B$4+$B$2*(1-$B$4))","=O19+S19","=P19+T19+D19+I19+K19","=U19-E19","=V19-F19",1258024.3765862403,201975.62341375998,"=U19-Y19","=V19-Z19"
+"Total",,"=SUM(C14:C19)",,,,,,,,,,,,,,,,,,"=SUM(U14:U19)","=SUM(V14:V19)","=SUM(W14:W19)","=SUM(X14:X19)","=SUM(Y14:Y19)","=SUM(Z14:Z19)","=SUM(AA14:AA19)","=SUM(AB14:AB19)"
+
+"Check","Excel","Engine","Difference"
+"LP IRR","=XIRR(W14:W19,B14:B19)",0.10014111107039816,"=B23-C23"
+"GP IRR","=XIRR(X14:X19,B14:B19)",0.321134114537773,"=B24-C24"
+"LP multiple","=SUMIF(W14:W19,"">0"")/-SUMIF(W14:W19,""<0"")",1.5621830325481192,"=B25-C25"
+"GP multiple","=SUMIF(X14:X19,"">0"")/-SUMIF(X14:X19,""<0"")",3.0766552023490106,"=B26-C26"
+"LP plus GP net equals property cash flow","=SUM(W14:W19)+SUM(X14:X19)-SUM(C14:C19)",0,"=B27-C27"
+"Total fees","=SUM(D14:D19)+SUM(I14:I19)+SUM(K14:K19)",99000,"=B28-C28"

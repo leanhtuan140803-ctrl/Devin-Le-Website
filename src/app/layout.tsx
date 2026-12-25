@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Inter, Playfair_Display } from 'next/font/google';
+import { Inter, Source_Serif_4 } from 'next/font/google';
 import './globals.css';
 
 const inter = Inter({
@@ -8,48 +8,51 @@ const inter = Inter({
   display: 'swap',
 });
 
-const playfair = Playfair_Display({
+const serif = Source_Serif_4({
   subsets: ['latin'],
-  variable: '--font-playfair',
+  weight: ['400', '600'],
+  variable: '--font-serif',
   display: 'swap',
 });
 
+const TITLE = 'Devin Le | Real Estate Underwriting and Development Finance';
+const DESCRIPTION =
+  'Devin Le underwrites real estate development and builds models you can test: a live capital stack of an Austin multifamily development, a JV equity waterfall, and a record of deals from Bercy Chen Studio and Project Destined. Economics at UT Austin.';
+
 export const metadata: Metadata = {
-  title: 'Devin Le | Economics, Finance and Real Estate',
-  description:
-    'Devin Le is an Economics student at The University of Texas at Austin with experience in real estate development, financial analysis, investment management, and econometric research.',
+  metadataBase: new URL('https://www.devinleatx.com'),
+  title: TITLE,
+  description: DESCRIPTION,
   keywords: [
     'Devin Le',
-    'Economics',
-    'Finance',
-    'Real Estate',
+    'Real estate private equity',
+    'Real estate development',
+    'Underwriting',
+    'Capital stack',
+    'Equity waterfall',
     'UT Austin',
-    'Investment Management',
-    'Econometrics',
   ],
   authors: [{ name: 'Devin Le' }],
   openGraph: {
-    title: 'Devin Le | Economics, Finance and Real Estate',
-    description:
-      'Devin Le is an Economics student at The University of Texas at Austin with experience in real estate development, financial analysis, investment management, and econometric research.',
+    title: TITLE,
+    description: DESCRIPTION,
     type: 'profile',
     locale: 'en_US',
     siteName: 'Devin Le',
     images: [
       {
-        url: '/images/headshot.jpg',
+        url: '/og-card.png',
         width: 1200,
         height: 630,
-        alt: 'Devin Le — Economics Student at The University of Texas at Austin',
+        alt: 'Devin Le: real estate underwriting and development finance',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Devin Le | Economics, Finance and Real Estate',
-    description:
-      'Economics student at The University of Texas at Austin with experience in real estate development and financial analysis.',
-    images: ['/images/headshot.jpg'],
+    title: TITLE,
+    description: DESCRIPTION,
+    images: ['/og-card.png'],
   },
   robots: {
     index: true,
@@ -66,9 +69,8 @@ export default function RootLayout({
     '@context': 'https://schema.org',
     '@type': 'Person',
     name: 'Devin Le',
-    jobTitle: 'Economics Student',
     affiliation: {
-      '@type': 'EducationalOrganization',
+      '@type': 'CollegeOrUniversity',
       name: 'The University of Texas at Austin',
     },
     email: 'leanhtuan140803@gmail.com',
@@ -79,26 +81,21 @@ export default function RootLayout({
       addressRegion: 'TX',
       addressCountry: 'US',
     },
+    url: 'https://www.devinleatx.com',
     sameAs: ['https://linkedin.com/in/devinle14/'],
     knowsAbout: [
-      'Economics',
-      'Real Estate Development',
-      'Financial Analysis',
-      'Investment Management',
-      'Econometrics',
+      'Real estate development',
+      'Real estate private equity',
+      'Underwriting',
+      'Capital stack structuring',
+      'Equity waterfalls',
+      'Financial modeling',
     ],
   };
 
   return (
-    <html lang="en" className={`${inter.variable} ${playfair.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${inter.variable} ${serif.variable}`}>
       <head>
-        {/* Intro curtain plays once per browser session; later loads skip it (see globals.css) */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html:
-              "(function(){try{if(sessionStorage.getItem('dl-intro')){document.documentElement.setAttribute('data-intro','seen')}else{sessionStorage.setItem('dl-intro','1')}}catch(e){}})()",
-          }}
-        />
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
         <script
           type="application/ld+json"

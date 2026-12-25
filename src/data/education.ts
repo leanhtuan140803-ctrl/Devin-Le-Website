@@ -14,7 +14,7 @@ export const education = {
   honors: [
     {
       title: 'University Honors',
-      detail: 'Three semesters — Spring 2025 through Spring 2026',
+      detail: 'Three semesters, Spring 2025 to Spring 2026',
     },
   ],
 };

@@ -1,0 +1,10 @@
+"Term 4: term sheet splits. Type the GP split per tier; the model converts it to a promote."
+"GP co-invest",0.1
+
+"Promote = (GP split - co-invest) / (1 - co-invest). A split below the co-invest share is rejected: the GP always gets at least its co-invest share."
+
+"Tier","GP split typed","Promote (Excel)","Promote (engine)","Difference","Split back from the promote (Excel)","Valid"
+"Tier 1 (to 8%)",0.1,"=(B7-$B$2)/(1-$B$2)",0,"=C7-D7","=C7+$B$2*(1-C7)","=IF(B7>=$B$2,""yes"",""no: below the co-invest"")"
+"Tier 2 (8% to 12%)",0.2,"=(B8-$B$2)/(1-$B$2)",0.11111111111111112,"=C8-D8","=C8+$B$2*(1-C8)","=IF(B8>=$B$2,""yes"",""no: below the co-invest"")"
+"Tier 3 (above 12%)",0.3,"=(B9-$B$2)/(1-$B$2)",0.2222222222222222,"=C9-D9","=C9+$B$2*(1-C9)","=IF(B9>=$B$2,""yes"",""no: below the co-invest"")"
+"Invalid: below the co-invest",0.05,"=(B10-$B$2)/(1-$B$2)",-0.05555555555555556,"=C10-D10","=C10+$B$2*(1-C10)","=IF(B10>=$B$2,""yes"",""no: below the co-invest"")"

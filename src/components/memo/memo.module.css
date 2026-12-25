@@ -1,0 +1,281 @@
+/* The homepage, set as an offering memo: white paper, navy ink, gold as the only accent. The palette is the capital
+   stack exhibit's own, so the live drawing on the cover sits in the page without a seam. */
+.page {
+  --paper: #ffffff;
+  --ink: #0f1b2d;
+  --navy: #051e42;
+  --navy-hover: #0b2f63;
+  --steel: #324e76;
+  --sky: #5391cc;
+  --sky-ink: #2a669f;
+  --gold: #b08a3e;
+  --gold-ink: #85672b;
+  --rule: #dde3ea;
+  --rule-2: #c3cdd8;
+  --muted: #5d6b7c;
+  --serif: var(--font-serif), 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --sans: var(--font-inter), Inter, ui-sans-serif, system-ui, sans-serif;
+  --pad: clamp(20px, 4vw, 48px);
+  --sec-pad: clamp(52px, 7vw, 88px);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.6;
+  font-variant-numeric: lining-nums proportional-nums;
+  -webkit-font-smoothing: antialiased;
+}
+.wrap { max-width: 1200px; margin: 0 auto; padding: 0 var(--pad); }
+.tnum { font-variant-numeric: tabular-nums lining-nums; }
+.nowrap { white-space: nowrap; }
+.srOnly {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0);
+  white-space: nowrap; border: 0;
+}
+
+/* A way past the cover for keyboard users, shown when focused. */
+.skip {
+  position: absolute; left: var(--pad); top: 8px; z-index: 50; padding: 8px 14px; background: var(--navy); color: #fff;
+  font-size: 14px; text-decoration: none; transform: translateY(-160%);
+}
+.skip:focus-visible { transform: none; }
+
+/* ───────── Links and buttons ───────── */
+.link {
+  color: var(--navy); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px;
+  text-decoration-color: var(--rule-2); transition: text-decoration-color 150ms ease-out;
+}
+.link:hover { text-decoration-color: var(--gold); }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 22px;
+  background: var(--navy); color: #fff; font-size: 15px; font-weight: 500; line-height: 1.2; text-decoration: none;
+  border-radius: 2px; transition: background-color 150ms ease-out;
+}
+.btn:hover { background: var(--navy-hover); }
+.textBtn {
+  font: inherit; color: var(--navy); background: none; border: 0; padding: 0; cursor: pointer;
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: var(--rule-2);
+  transition: text-decoration-color 150ms ease-out;
+}
+.textBtn:hover { text-decoration-color: var(--gold); }
+
+/* ───────── Letterhead ───────── */
+/* The letterhead stays at the top while the page scrolls. Linked sections stop below it, not under it. */
+.bar { position: sticky; top: 0; z-index: 40; background: var(--paper); border-bottom: 1px solid var(--rule); }
+.page { --stop: 100px; }
+@media (max-width: 640px) { .page { --stop: 128px; } }
+/* html already holds 24px of scroll padding. A section's heading stops at the line, not its empty top padding. */
+.page [id] { scroll-margin-top: calc(var(--stop) - 24px); }
+.page .sec { scroll-margin-top: calc(var(--stop) - 24px - var(--sec-pad)); }
+.barIn { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 10px 32px; padding-top: 22px; padding-bottom: 18px; }
+.brand { font-family: var(--serif); font-size: 19px; font-weight: 600; color: var(--navy); text-decoration: none; letter-spacing: -0.005em; }
+.nav { position: relative; display: flex; flex-wrap: wrap; gap: 6px 26px; font-size: 14.5px; }
+.nav a { color: var(--muted); text-decoration: none; transition: color 150ms ease-out; }
+.nav a:hover, .nav a[aria-current] { color: var(--ink); }
+/* One gold rule under the section being read. It is 100px wide and scaled to the link, so only transform moves. */
+.navMark { position: absolute; left: 0; top: 0; width: 100px; height: 2px; background: var(--gold); transform-origin: 0 50%; pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) { .navMark { transition: transform 320ms var(--ease); animation: fadeIn 300ms ease-out both; } }
+@media (max-width: 430px) { .nav { gap: 4px 16px; font-size: 14px; } }
+
+/* ───────── Cover ───────── */
+.cover { padding: clamp(36px, 6vw, 72px) 0 clamp(56px, 7vw, 96px); }
+.coverGrid { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 56px; }
+@media (min-width: 1100px) {
+  .coverGrid { grid-template-columns: minmax(0, 1fr) 672px; column-gap: 56px; align-items: start; }
+}
+.name {
+  margin: 0; font-family: var(--serif); font-weight: 600; font-size: clamp(52px, 6.6vw, 84px); line-height: 0.98;
+  letter-spacing: -0.022em; color: var(--navy);
+}
+/* About Me, in the cover under the name */
+.coverAbout { position: relative; margin-top: 32px; padding-top: 23px; max-width: 560px; }
+.coverAbout::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: var(--rule); transform-origin: 0 50%; }
+.coverAboutTitle { margin: 0 0 16px; font-family: var(--serif); font-weight: 600; font-size: 22px; line-height: 1.2; color: var(--navy); }
+.coverAboutBody { display: flow-root; }
+.coverPortrait { display: block; width: 100%; max-width: 340px; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 30%; margin: 0 0 22px; }
+.coverStory { font-family: var(--serif); font-size: 17px; line-height: 1.6; }
+.coverStory p { margin: 0; }
+.coverStory p + p { margin-top: 12px; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: 30px; }
+
+/* The cover opens once, in reading order: the name rises onto its line, the rule draws, then the note about me, while
+   the capital stack beside it pours on its own timing. Transform and opacity only, and none of it with reduced motion.
+   It runs from the stylesheet, so it needs no script and nothing stays hidden without one. */
+.name { overflow: hidden; padding-bottom: 0.1em; margin-bottom: -0.1em; }
+.name > span { display: block; }
+@keyframes rise { from { transform: translateY(112%); } to { transform: none; } }
+@keyframes draw { from { transform: scaleX(0); } to { transform: none; } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@media screen and (prefers-reduced-motion: no-preference) {
+  .name > span { animation: rise 640ms var(--ease) both; }
+  .coverAbout::before { animation: draw 640ms var(--ease) 160ms both; }
+  .coverAboutTitle { animation: fadeIn 420ms ease-out 260ms both; }
+  .coverPortrait { animation: fadeIn 480ms ease-out 340ms both; }
+  .coverStory { animation: fadeIn 420ms ease-out 460ms both; }
+  .cover .actions { animation: fadeIn 420ms ease-out 560ms both; }
+  .liveHead { animation: fadeIn 420ms ease-out 260ms both; }
+  .figs { animation: fadeIn 420ms ease-out 340ms both; }
+  .live .caption { animation: fadeIn 500ms ease-out 1350ms both; }
+}
+
+/* The live exhibit beside the cover text. */
+.live { min-width: 0; }
+.liveHead { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px 24px; }
+.kicker { margin: 0; font-size: 13.5px; color: var(--muted); }
+.liveTitle { margin: 2px 0 0; font-family: var(--serif); font-size: 20px; font-weight: 600; line-height: 1.3; color: var(--navy); }
+.seg { display: inline-flex; padding: 2px; border: 1px solid var(--rule-2); border-radius: 3px; }
+.seg button {
+  font: inherit; font-size: 13.5px; line-height: 1.2; padding: 7px 12px; color: var(--muted); background: none; border: 0;
+  border-radius: 2px; cursor: pointer; transition: background-color 200ms ease-out, color 200ms ease-out;
+}
+.seg button:hover { color: var(--ink); }
+.seg button[aria-pressed='true'] { background: var(--navy); color: #fff; }
+.figs { display: flex; flex-wrap: wrap; gap: 10px 44px; margin: 20px 0 0; }
+.figs dt { font-size: 13.5px; color: var(--muted); }
+.figs dd { margin: 2px 0 0; font-family: var(--serif); font-size: 30px; line-height: 1.15; font-variant-numeric: tabular-nums lining-nums; }
+.figLp { color: var(--sky-ink); }
+/* The drawing keeps its height before it is measured, so nothing below it moves. */
+.draw { position: relative; margin-top: 22px; min-height: 542px; }
+@media (max-width: 620px) { .draw { min-height: 502px; } }
+/* The exhibit's own tokens, set on a white page. */
+.exhibit.exhibit { min-height: 0; background: transparent; --ground: var(--paper); }
+.caption { margin: 4px 0 0; max-width: 62ch; font-size: 14px; line-height: 1.55; color: var(--muted); }
+.caption .textBtn { font-size: 14px; }
+.status { min-height: 1.5em; margin: 6px 0 0; font-size: 13.5px; color: var(--muted); }
+
+/* ───────── Sections ───────── */
+.sec {
+  display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 28px; padding: var(--sec-pad) 0;
+  border-top: 1px solid var(--rule);
+}
+@media (min-width: 960px) {
+  .sec { grid-template-columns: 200px minmax(0, 1fr); column-gap: 56px; }
+  .secHead { position: sticky; top: var(--stop); align-self: start; }
+}
+.secTitle { margin: 0; font-family: var(--serif); font-size: 27px; font-weight: 600; line-height: 1.2; color: var(--navy); }
+.secLead { margin: 10px 0 0; font-size: 14.5px; line-height: 1.55; color: var(--muted); max-width: 30ch; }
+.body { min-width: 0; }
+
+/* The summary: groups on one sheet. The group's name sits in a left column, dates and links line up at the right. */
+.group { border-top: 1.5px solid var(--ink); }
+.group + .group { margin-top: 44px; }
+.groupTitle { margin: 0; padding: 16px 0 2px; font-family: var(--serif); font-size: 19px; font-weight: 600; line-height: 1.35; color: var(--navy); }
+.entries { list-style: none; margin: 0; padding: 0; }
+.entry { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 1px; padding: 13px 0 14px; }
+.entry + .entry { border-top: 1px solid var(--rule); }
+.entry p { margin: 0; }
+.entryName b { font-weight: 600; }
+.entryMeta, .entrySide { font-size: 14px; line-height: 1.55; color: var(--muted); }
+@media (min-width: 720px) {
+  .group { display: grid; grid-template-columns: 150px minmax(0, 1fr); column-gap: 28px; }
+  .groupTitle { padding: 12px 0 0; }
+  .entry { grid-template-columns: minmax(0, 1fr) auto; column-gap: 28px; }
+  /* Level with the first line of the entry it belongs to. */
+  .entrySide { padding-top: 2px; text-align: right; white-space: nowrap; }
+}
+
+/* ───────── Exhibits ───────── */
+.plate { border-top: 2px solid var(--navy); padding-top: 18px; }
+.plate + .plate { margin-top: clamp(64px, 8vw, 96px); }
+.plateHead { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 24px; }
+.plateLabel { margin: 0; font-size: 13.5px; color: var(--muted); }
+.plateTitle { margin: 2px 0 0; font-family: var(--serif); font-size: 25px; font-weight: 600; line-height: 1.25; color: var(--navy); }
+.plateQ { margin: 14px 0 0; font-family: var(--serif); font-size: 19px; line-height: 1.45; max-width: 48ch; }
+.plateBody { display: grid; grid-template-columns: minmax(0, 1fr); gap: 36px; margin-top: 30px; }
+@media (min-width: 760px) { .plateBody { grid-template-columns: auto minmax(0, 1fr); column-gap: 52px; align-items: start; } }
+.answer { margin-top: 22px; max-width: 64ch; }
+.answer p { margin: 0; }
+.answer p + p { margin-top: 10px; }
+
+/* Exhibit A: the two structures to scale, poured like the drawing. */
+.twins { display: flex; gap: 14px; align-items: flex-start; padding: 0 8px; }
+.twin { display: flex; flex-direction: column; align-items: center; width: 112px; }
+.twinCol { position: relative; width: 64px; height: 250px; }
+.twinLayer { position: absolute; left: 0; right: 0; transform-origin: 50% 100%; box-shadow: inset 0 1px 0 var(--paper); }
+.twinCeil { position: absolute; left: -12px; right: -12px; height: 0; border-top: 2px solid var(--gold); }
+.twinGround { position: absolute; left: -16px; right: -16px; bottom: -2px; height: 2px; background: var(--ink); transform-origin: 0 50%; }
+.twinName { margin-top: 14px; font-size: 13px; line-height: 1.35; text-align: center; }
+.twinKey { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 18px; padding: 0 4px; font-size: 12.5px; color: var(--muted); max-width: 236px; }
+.twinKey span { display: inline-flex; align-items: center; gap: 6px; }
+.twinKey i { display: inline-block; width: 10px; height: 10px; }
+.twinKey .ceilKey { width: 14px; height: 0; border-top: 1.5px solid var(--gold); }
+
+/* Comparison tables */
+.cmp { width: 100%; border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums lining-nums; }
+.cmp caption { text-align: left; }
+.cmp th, .cmp td { padding: 9px 0; border-bottom: 1px solid var(--rule); text-align: right; vertical-align: top; }
+.cmp th:first-child, .cmp td:first-child { text-align: left; font-weight: 400; color: var(--muted); padding-right: 16px; }
+.cmp thead th { font-size: 13.5px; font-weight: 600; line-height: 1.35; color: var(--ink); border-bottom: 1.5px solid var(--ink); }
+.cmp th + th, .cmp td + td { padding-left: 20px; }
+.cmp .sub { display: block; font-weight: 400; color: var(--muted); }
+.lpFig { color: var(--sky-ink); }
+
+/* Exhibit B: the tiers to scale, each split between investor and sponsor. */
+.tiers { display: grid; gap: 18px; width: 100%; }
+@media (min-width: 760px) { .tiers { width: 330px; } }
+.tierHead { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; }
+.tierHead b { font-weight: 600; }
+.tierRole { color: var(--muted); font-weight: 400; }
+.tierTrack { position: relative; height: 24px; margin-top: 6px; }
+.tierBar { position: absolute; top: 0; bottom: 0; left: 0; display: flex; transform-origin: 0 50%; }
+.tierBar > span { height: 100%; }
+.tierBar > span + span { box-shadow: inset 2px 0 0 var(--paper); }
+.tierInv { background: var(--sky); }
+.tierSp { background: var(--navy); }
+.tierNone { position: absolute; inset: 0; border: 1px dashed var(--rule-2); }
+.tierSplit { margin-top: 5px; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums lining-nums; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 12.5px; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { display: inline-block; width: 10px; height: 10px; }
+
+.alsoList { list-style: none; margin: 18px 0 0; padding: 0; border-top: 1px solid var(--rule); }
+.alsoList li { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px 28px; padding: 14px 0; border-bottom: 1px solid var(--rule); }
+@media (min-width: 760px) { .alsoList li { grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; } }
+.alsoMeta { font-size: 14px; color: var(--muted); }
+@media (min-width: 760px) { .alsoList li.alsoChart { grid-template-columns: 168px minmax(0, 1fr) auto; } }
+
+/* Small sketch beside a paper. Points and lines fade in once in view; reduced motion shows them at once. */
+.mini { width: 168px; height: 64px; margin: 2px 0 8px; }
+.mini svg { display: block; width: 100%; height: 100%; }
+@media (min-width: 760px) { .mini { margin: 0; align-self: center; } }
+@media (prefers-reduced-motion: no-preference) {
+  .mini .miniFade { opacity: 0; transition: opacity 600ms var(--ease); }
+  .mini .miniPop { opacity: 0; transform: scale(0.4); transition: opacity 360ms var(--ease), transform 360ms var(--ease); }
+  .miniOn .miniFade { opacity: 1; }
+  .miniOn .miniPop { opacity: 1; transform: scale(1); }
+}
+.subhead { margin: clamp(56px, 7vw, 80px) 0 0; font-family: var(--serif); font-size: 20px; font-weight: 600; line-height: 1.3; color: var(--navy); }
+
+/* ───────── Track record ───────── */
+.deals { list-style: none; margin: 0; padding: 0; border-top: 1.5px solid var(--ink); }
+.dealCols { display: none; }
+.deal { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px 32px; padding: 18px 0 20px; border-bottom: 1px solid var(--rule); }
+@media (min-width: 820px) {
+  .dealCols, .deal { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 5fr); column-gap: 40px; }
+  .dealCols { padding: 0 0 8px; font-size: 13px; color: var(--muted); }
+  .deals { border-top-width: 1.5px; }
+}
+.dealName { margin: 0; font-family: var(--serif); font-size: 18px; font-weight: 600; line-height: 1.35; color: var(--navy); }
+.dealWhere { margin: 3px 0 0; font-size: 14px; line-height: 1.5; color: var(--muted); }
+.dealSize { margin: 3px 0 0; font-size: 15px; line-height: 1.5; }
+.dealPart { margin: 0; max-width: 62ch; }
+.dealDoc { display: block; margin-top: 6px; font-size: 15px; }
+
+
+/* ───────── Next step ───────── */
+.contactLead { margin: 0; max-width: 52ch; text-wrap: balance; font-family: var(--serif); font-size: 21px; line-height: 1.45; }
+.contact { margin: 26px 0 0; border-top: 1.5px solid var(--ink); }
+.contact > div { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px 28px; padding: 13px 0; border-bottom: 1px solid var(--rule); }
+@media (min-width: 600px) { .contact > div { grid-template-columns: 160px minmax(0, 1fr); } }
+.contact dt { font-size: 14px; color: var(--muted); padding-top: 1px; }
+.contact dd { margin: 0; overflow-wrap: anywhere; }
+
+/* ───────── Colophon ───────── */
+.foot { border-top: 1px solid var(--rule); padding: 28px 0 40px; font-size: 13px; line-height: 1.55; color: var(--muted); }
+.footIn { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; }
+
+@media print {
+  .bar, .seg, .caption, .status { display: none; }
+  .sec { break-inside: avoid; }
+}

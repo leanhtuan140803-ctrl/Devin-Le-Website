@@ -1,0 +1,76 @@
+{
+  "term-1-irr-and-multiple.csv": {
+    "lpTotal": 1485000,
+    "gpTotal": 215000,
+    "lpIRR": 0.11559030396937577,
+    "gpIRR": 0.17905227359678505,
+    "lpEMx": 1.65,
+    "gpEMx": 2.15,
+    "clawback": 0,
+    "fees": 0
+  },
+  "term-8-multiple-only.csv": {
+    "lpTotal": 1449000,
+    "gpTotal": 251000,
+    "lpIRR": 0.10980721059938489,
+    "gpIRR": 0.21721734129772602,
+    "lpEMx": 1.61,
+    "gpEMx": 2.51,
+    "clawback": 0,
+    "fees": 0
+  },
+  "term-2-lp-first.csv": {
+    "lpTotal": 1473920.16,
+    "gpTotal": 226079.84,
+    "lpIRR": 0.11506101707247572,
+    "gpIRR": 0.17720573263397518,
+    "lpEMx": 1.6376890641066668,
+    "gpEMx": 2.26079842304,
+    "clawback": 0,
+    "fees": 0
+  },
+  "term-3-clawback.csv": {
+    "lpTotal": 1593558,
+    "gpTotal": 186442,
+    "lpIRR": 0.06466872907576307,
+    "gpIRR": 0.13578857589650056,
+    "lpEMx": 1.1066375,
+    "gpEMx": 1.1652625,
+    "clawback": 25326.000000000007,
+    "fees": 0
+  },
+  "term-5-fund-catch-up.csv": {
+    "lpTotal": 1404000,
+    "gpTotal": 296000,
+    "lpIRR": 0.10239530395625816,
+    "gpIRR": 0.25884001847713384,
+    "lpEMx": 1.5599999999999998,
+    "gpEMx": 2.96,
+    "clawback": 0,
+    "fees": 0
+  },
+  "term-6-fees.csv": {
+    "lpTotal": 1420024.38,
+    "gpTotal": 289975.62,
+    "lpIRR": 0.10014111107039816,
+    "gpIRR": 0.321134114537773,
+    "lpEMx": 1.5621830325481192,
+    "gpEMx": 3.0766552023490106,
+    "clawback": 0,
+    "fees": 99000
+  },
+  "term-4-term-sheet-splits.csv": {
+    "promotes": [
+      0,
+      0.11111111111111112,
+      0.2222222222222222,
+      -0.05555555555555556
+    ],
+    "back": [
+      0.1,
+      0.2,
+      0.3,
+      0.05000000000000001
+    ]
+  }
+}
